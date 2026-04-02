@@ -15,19 +15,22 @@ export default function HomePage() {
   const [products, setProducts] = useState<any[]>([])
 
   // 🔥 CONNECT FRONTEND TO BACKEND HERE
+  // useEffect(() => {
+  //   async function fetchProducts() {                    // ← Line changed: wrapped fetch in async
+  //     try {                                           // ← Line changed: start try
+  //       const res = await fetch("http://localhost:5000/api/products")  // ← Line changed: same URL
+  //       if (!res.ok) throw new Error("HTTP error " + res.status)       // ← Line changed: check response
+  //       const data = await res.json()                 // ← Line changed: await json
+  //       setProducts(data)                             // ← Line changed: same setProducts
+  //     } catch (err) {                                 // ← Line changed: catch errors
+  //       console.error("Fetch failed:", err)          // ← Line changed: improved error logging
+  //     }
+  //   }
+  //   fetchProducts()                                   // ← Line changed: call async function
+  // }, [])
   useEffect(() => {
-    async function fetchProducts() {                    // ← Line changed: wrapped fetch in async
-      try {                                           // ← Line changed: start try
-        const res = await fetch("http://localhost:5000/api/products")  // ← Line changed: same URL
-        if (!res.ok) throw new Error("HTTP error " + res.status)       // ← Line changed: check response
-        const data = await res.json()                 // ← Line changed: await json
-        setProducts(data)                             // ← Line changed: same setProducts
-      } catch (err) {                                 // ← Line changed: catch errors
-        console.error("Fetch failed:", err)          // ← Line changed: improved error logging
-      }
-    }
-    fetchProducts()                                   // ← Line changed: call async function
-  }, [])
+  setProducts([])
+}, [])
 
   const filteredProducts = selectedCategory
     ? products.filter((p) => p.category === selectedCategory)
